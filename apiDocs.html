@@ -1828,16 +1828,16 @@ function CreateHMAC(canonicalRequest, secret) {
 <span class="code-blue">reff_id</span> = '1232213'
 <span class="code-blue">product</span> = 'PLNTOKEN'
 <span class="code-blue">customer_id</span> = '32157252722'
-<span class="code-blue">total</span> = 1800
+<span class="code-blue">total</span> = 21800
 <span class="code-blue">inq_biller_reff</span> = '565810933'
 <span class="code-blue">url_callback</span> = 'https://example.com'
 <span class="code-blue">timestamp</span> = 1790202612</code></pre>
 
         <p>payloadSign:</p>
-        <pre><code>payloadSign = PARTNER11232213PLNTOKEN321572527221800565810933</code></pre>
+        <pre><code>payloadSign = PARTNER11232213PLNTOKEN3215725272221800565810933</code></pre>
 
         <p>canonicalRequest:</p>
-        <pre><code class="language-">canonicalRequest = POST:payment:PARTNER11232213PLNTOKEN321572527221800565810933:1790202612</code></pre>
+        <pre><code class="language-">canonicalRequest = POST:payment:PARTNER11232213PLNTOKEN3215725272221800565810933:1790202612</code></pre>
 
         <p>signature:</p>
         <pre><code class="language-">signature = HmacSha256(canonicalRequest, secret)</code></pre>
@@ -1858,7 +1858,7 @@ function CreateHMAC(canonicalRequest, secret) {
     "reff_id":"1232213",
     "product":"PLNTOKEN",
     "customer_id":"32157252722",
-    "total":1800,
+    "total":21800,
     "inq_biller_reff":"565810933"
   }'</span></code></pre>
         </div>
@@ -1872,7 +1872,7 @@ function CreateHMAC(canonicalRequest, secret) {
     "reff_id":"1232213",
     "product":"PLNTOKEN",
     "customer_id":"32157252722",
-    "total":1800,
+    "total":21800,
     "inq_biller_reff":"565810933",
     "url_callback":"https://example.com"
   }'</span></code></pre>
@@ -2143,8 +2143,8 @@ function CreateHMAC(canonicalRequest, secret) {
 
         <div class="response-tabs" role="tablist" aria-label="Contoh response Check Status">
           <button class="response-tab active" id="checkstatus-topup-tab" type="button" role="tab" aria-selected="true" aria-controls="checkstatus-topup-panel" data-response-tab="checkstatus-topup-panel">Topup</button>
-          <button class="response-tab" id="checkstatus-payment-plntoken-tab" type="button" role="tab" aria-selected="false" aria-controls="checkstatus-payment-plntoken-panel" data-response-tab="checkstatus-payment-plntoken-panel" tabindex="-1">Payment (PLN TOKEN)</button>
-          <button class="response-tab" id="checkstatus-payment-plnpasca-tab" type="button" role="tab" aria-selected="false" aria-controls="checkstatus-payment-plnpasca-panel" data-response-tab="checkstatus-payment-plnpasca-panel" tabindex="-1">Payment (PLN PASCABAYAR)</button>
+          <button class="response-tab" id="checkstatus-payment-plntoken-tab" type="button" role="tab" aria-selected="false" aria-controls="checkstatus-payment-plntoken-panel" data-response-tab="checkstatus-payment-plntoken-panel" tabindex="-1">Check Status (PLN TOKEN)</button>
+          <button class="response-tab" id="checkstatus-payment-plnpasca-tab" type="button" role="tab" aria-selected="false" aria-controls="checkstatus-payment-plnpasca-panel" data-response-tab="checkstatus-payment-plnpasca-panel" tabindex="-1">Check Status (PLN PASCABAYAR)</button>
         </div>
 
         <div class="response-panel" id="checkstatus-topup-panel" role="tabpanel" aria-labelledby="checkstatus-topup-tab">
