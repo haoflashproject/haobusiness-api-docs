@@ -1194,15 +1194,15 @@ function CreateHMAC(canonicalRequest, secret) {
         <tr><td>customer_id</td><td>Customer ID/Phone Number</td><td>String</td></tr>
         <tr><td>biller_reff</td><td>Biller Refference ID (inq_biller_reff for payment)</td><td>String</td></tr>
         <tr><td>amount</td><td>Amount</td><td>Number</td></tr>
-        <tr><td>total</td><td>Total Price</td><td>Number</td></tr>
-        <tr><td>price</td><td>Price</td><td>Number</td></tr>
         <tr><td>admin</td><td>Admin Fee</td><td>Number</td></tr>
         <tr><td>jml</td><td>Quantity</td><td>Number</td></tr>
+        <tr><td>total</td><td>Total Price</td><td>Number</td></tr>
+        <tr><td>price</td><td>Price</td><td>Number</td></tr>
         <tr><td>details</td><td>Details Biller</td><td>Object</td></tr>
         <tr><td>sn</td><td>SN</td><td>String</td></tr>
+        <tr><td>message</td><td>Message</td><td>String</td></tr>
         <tr><td>trans_date</td><td>Transaction Date ISO 8601</td><td>String</td></tr>
         <tr><td>saldo</td><td>Balance</td><td>Number</td></tr>
-        <tr><td>message</td><td>Message</td><td>String</td></tr>
         </tbody></table>
 
         <h3>POST - Payment</h3>
@@ -1249,15 +1249,15 @@ function CreateHMAC(canonicalRequest, secret) {
         <tr><td>inq_biller_reff</td><td>Inquery Biller Refference ID</td><td>String</td></tr>
         <tr><td>biller_reff</td><td>Biller Reference ID</td><td>String</td></tr>
         <tr><td>amount</td><td>Amount</td><td>Number</td></tr>
-        <tr><td>total</td><td>Total Amount</td><td>Number</td></tr>
-        <tr><td>price</td><td>Price</td><td>Number</td></tr>
         <tr><td>admin</td><td>Admin Fee</td><td>Number</td></tr>
         <tr><td>jml</td><td>Quantity</td><td>Number</td></tr>
+        <tr><td>total</td><td>Total Amount</td><td>Number</td></tr>
+        <tr><td>price</td><td>Price</td><td>Number</td></tr>
         <tr><td>details</td><td>Details Biller</td><td>Object</td></tr>
         <tr><td>sn</td><td>SN</td><td>String</td></tr>
+        <tr><td>message</td><td>Message</td><td>String</td></tr>
         <tr><td>trans_date</td><td>Transaction Date ISO 8601</td><td>String</td></tr>
         <tr><td>saldo</td><td>Balance</td><td>Number</td></tr>
-        <tr><td>message</td><td>Message</td><td>String</td></tr>
         </tbody></table>
 
         <h3>GET - Balance</h3>
@@ -1325,13 +1325,16 @@ function CreateHMAC(canonicalRequest, secret) {
         <tr><td>product</td><td>Product Code</td><td>String</td></tr>
         <tr><td>customer_id</td><td>Customer ID/Phone Number</td><td>String</td></tr>
         <tr><td>biller_reff</td><td>Biller Reference ID</td><td>String</td></tr>
-        <tr><td>req_price</td><td>Request Price</td><td>Number</td></tr>
-        <tr><td>sn</td><td>SN</td><td>String</td></tr>
         <tr><td>price</td><td>Price</td><td>Number</td></tr>
+        <tr><td>amount</td><td>Amount (Payment Transaction)</td><td>Number</td></tr>
+        <tr><td>jml</td><td>Quantity (Payment Transaction)</td><td>Number</td></tr>
+        <tr><td>admin</td><td>Admin Fee (Payment Transaction)</td><td>Number</td></tr>
+        <tr><td>total</td><td>Total Amount (Payment Transaction)</td><td>Number</td></tr>
         <tr><td>details</td><td>Details Biller (Payment Transaction)</td><td>Object</td></tr>
+        <tr><td>sn</td><td>SN</td><td>String</td></tr>
+        <tr><td>message</td><td>Message</td><td>String</td></tr>
         <tr><td>trans_date</td><td>Transaction Date ISO 8601</td><td>String</td></tr>
         <tr><td>saldo</td><td>Balance</td><td>Number</td></tr>
-        <tr><td>message</td><td>Message</td><td>String</td></tr>
         </tbody></table>
 
         <h2>HTTP Request & Response Example</h2>
