@@ -1600,6 +1600,12 @@ function CreateHMAC(canonicalRequest, secret) {
           <li>Untuk produk <bold class="bold">payment,</bold> nilai <code>amount</code> <bold class="bold">wajib</bold> diisi dengan nilai <code>0</code> .</li>
         </ul>
 
+        <div class="response-tabs" role="tablist" aria-label="Contoh POST inquery">
+          <button class="response-tab active" id="inquery-plntoken-tab" type="button" role="tab" aria-selected="true" aria-controls="inquery-plntoken-panel" data-response-tab="inquery-plntoken-panel">Inquery (PLN TOKEN)</button>
+          <button class="response-tab" id="inquery-payment-plnpasca-tab" type="button" role="tab" aria-selected="false" aria-controls="inquery-payment-plnpasca-panel" data-response-tab="inquery-payment-plnpasca-panel" tabindex="-1">Inquery (PLN PASCABAYAR)</button>
+        </div>
+
+        <div class="response-panel" id="inquery-plntoken-panel" role="tabpanel" aria-labelledby="inquery-plntoken-tab">
         <p>Contoh:</p>
         <pre><code class="key-value-example"><span class="code-blue">method</span> = 'POST'
 <span class="code-blue">path</span> = 'inquery'
@@ -1640,44 +1646,150 @@ function CreateHMAC(canonicalRequest, secret) {
   "data": {
     "req_date": "2026-10-24T05:21:56.00+07:00",
     "reff_id": "233333",
-    "product": "PLNPREPAID",
+    "product": "PLNTOKEN",
     "customer_id": "32157252722",
     "biller_reff": "565810933",
     "amount": 20000,
-    "total": 20000,
+    "admin": 1800,
+    "jml": 1,
+    "total": 21800,
     "price": 0,
     "details": [
       {
-        "label": "ID PELANGGAN",
-        "value": "120120657183"
+        "label": "NO METER",
+        "value": "32157252722"
       },
       {
-        "label": "NOMOR METER",
-        "value": "32157252722"
+        "label": "ID PELANGGAN",
+        "value": "172600446000"
       },
       {
         "label": "NAMA",
         "value": "XXXXX"
       },
       {
-        "label": "AMOUNT",
-        "value": "20000"
+        "label": "TARIF/DAYA",
+        "value": "R1/3500 VA"
+      },
+      {
+        "label": "RP BAYAR",
+        "value": "Rp. 20.000"
       },
       {
         "label": "ADMIN",
-        "value": "Rp 800"
-      },
-      {
-        "label": "TARIF/DAYA",
-        "value": "R2/3500VA"
+        "value": "Rp. 1.800"
       }
     ],
-    "sn": "NAMA:XXXXX,TARIF/DAYA:R2/3500VA",
+    "sn": "NO METER:32157252722,ID PELANGGAN:172600446000,NAMA:XXXXX,TARIF/DAYA:R1/3500VA",
     "message": "SUKSES",
     "trans_date": "2026-10-24T05:21:56.84+07:00",
     "saldo": 20000
   }
-}</pre></code>
+}</code></pre>
+        </div>
+
+        <div class="response-panel" id="inquery-payment-plnpasca-panel" role="tabpanel" aria-labelledby="inquery-payment-plnpasca-tab" hidden>
+        <p>Contoh:</p>
+        <pre><code class="key-value-example"><span class="code-blue">method</span> = 'POST'
+<span class="code-blue">path</span> = 'inquery'
+<span class="code-blue">partner_id</span> = 'PARTNER1'
+<span class="code-blue">reff_id</span> = '1234278'
+<span class="code-blue">product</span> = 'PLNPASCA'
+<span class="code-blue">customer_id</span> = '123456700000'
+<span class="code-blue">amount</span> = 0
+<span class="code-blue">timestamp</span> = 1795693110</code></pre>
+
+        <p>payloadSign:</p>
+        <pre><code>payloadSign = PARTNER11234278PLNPASCA1234567000000</code></pre>
+
+        <p>canonicalRequest:</p>
+        <pre><code class="language-">canonicalRequest = POST:inquery:PARTNER11234278PLNPASCA1234567000000:1795693110</code></pre>
+
+        <p>signature:</p>
+        <pre><code class="language-">signature = HmacSha256(canonicalRequest, secret)</code></pre>
+
+        <p>Contoh Request:</p>
+        <pre><code class="curl-example"><span class="code-blue">curl</span> -X POST <span class="code-blue">"https://haobusiness.id/partner/dev/inquery"</span> \
+  -H <span class="code-blue">"Content-Type: application/json"</span> \
+  -H <span class="code-blue">"signature: YOUR_GENERATED_SIGNATURE"</span> \
+  -H <span class="code-blue">"timestamp: 1795693110"</span> \
+  -d <span class="code-blue">'{
+    "reff_id":"1234278",
+    "product":"PLNPASCA",
+    "customer_id":"123456700000",
+    "amount":0
+  }'</span></code></pre>
+
+        <h4>Response</h4>
+        <p>Contoh Response:</p>
+        <pre><code class="language-json">{
+  "respCode": "00",
+  "respMessage": "SUKSES",
+  "timestamp": "2026-11-26T18:38:29.68+07:00",
+  "data": {
+    "req_date": "2026-11-26T18:38:28.00+07:00",
+    "reff_id": "1234278",
+    "product": "PLNPASCA",
+    "customer_id": "123456700000",
+    "biller_reff": "575810945",
+    "amount": 32727,
+    "admin": 2500,
+    "jml": 1,
+    "total": 38227,
+    "price": 0,
+    "details": [
+      {
+        "label": "ID PELANGGAN",
+        "value": "123456700000"
+      },
+      {
+        "label": "NAMA PELANGGAN",
+        "value": "XXXX"
+      },
+      {
+        "label": "TARIF / DAYA",
+        "value": "R1/450 VA"
+      },
+      {
+        "label": "PERIODE",
+        "value": "NOV17"
+      },
+      {
+        "label": "JUMLAH TAGIHAN",
+        "value": "1"
+      },
+      {
+        "label": "TAGIHAN BELUM LUNAS",
+        "value": "0"
+      },
+      {
+        "label": "STAND METER",
+        "value": "00457900 - 00467900"
+      },
+      {
+        "label": "TAGIHAN",
+        "value": "Rp. 32.727"
+      },
+      {
+        "label": "DENDA",
+        "value": "Rp. 3.000"
+      },
+      {
+        "label": "BIAYA ADMIN",
+        "value": "Rp. 2.500"
+      },
+      {
+        "label": "TOTAL BAYAR",
+        "value": "Rp. 38.227"
+      }
+    ],
+    "sn": "-",
+    "message": "",
+    "trans_date": "2026-11-26T18:38:28.68+07:00",
+    "saldo": 0
+  }
+}</code></pre>
+        </div>
 
         <h3>POST - Payment</h3>
         <h4>Endpoint Path</h4>
@@ -1703,6 +1815,12 @@ function CreateHMAC(canonicalRequest, secret) {
         <li>Nilai <code>inq_biller_reff</code> diambil dari nilai <code>biller_reff</code> pada response Inquery.</li>
         </ul>
 
+        <div class="response-tabs" role="tablist" aria-label="Contoh POST payment">
+          <button class="response-tab active" id="payment-plntoken-tab" type="button" role="tab" aria-selected="true" aria-controls="payment-plntoken-panel" data-response-tab="payment-plntoken-panel">Payment (PLN TOKEN)</button>
+          <button class="response-tab" id="payment-plnpasca-tab" type="button" role="tab" aria-selected="false" aria-controls="payment-plnpasca-panel" data-response-tab="payment-plnpasca-panel" tabindex="-1">Payment (PLN PASCABAYAR)</button>
+        </div>
+
+        <div class="response-panel" id="payment-plntoken-panel" role="tabpanel" aria-labelledby="payment-plntoken-tab">
         <p>Contoh:</p>
         <pre><code class="key-value-example"><span class="code-blue">method</span> = 'POST'
 <span class="code-blue">path</span> = 'payment'
@@ -1726,7 +1844,7 @@ function CreateHMAC(canonicalRequest, secret) {
 
         <p>Contoh Request:</p>
 
-        <div class="response-tabs" role="tablist" aria-label="Contoh request Payment">
+        <div class="response-tabs" role="tablist" aria-label="Contoh request Payment PLN TOKEN">
           <button class="response-tab active" id="payment-without-callback-tab" type="button" role="tab" aria-selected="true" aria-controls="payment-without-callback-panel">Tanpa Callback</button>
           <button class="response-tab" id="payment-with-callback-tab" type="button" role="tab" aria-selected="false" aria-controls="payment-with-callback-panel" tabindex="-1">Dengan Callback</button>
         </div>
@@ -1773,73 +1891,190 @@ function CreateHMAC(canonicalRequest, secret) {
     "customer_id": "32157252722",
     "inq_biller_reff": "565810933",
     "biller_reff": "565810979",
-    "amount": 1000,
-    "total": 1800,
-    "price": 1800,
+    "amount": 20000,
+    "admin": 1800,
+    "jml": 1,
+    "total": 21800,
+    "price": 21800,
     "details": [
       {
         "label": "NO METER",
         "value": "32157252722"
       },
       {
-        "label": "CUSTOMER ID",
-        "value": "120120657183"
+        "label": "ID PELANGGAN",
+        "value": "172600446000"
       },
       {
         "label": "NAMA",
-        "value": "XXXX"
+        "value": "XXXXX"
       },
       {
         "label": "TARIF/DAYA",
-        "value": "R2/3500VA"
+        "value": "R2/3500 VA"
       },
       {
         "label": "RP BAYAR",
-        "value": "Rp. 1000"
+        "value": "Rp. 20.000"
       },
       {
         "label": "METERAI",
         "value": "Rp. 0"
       },
       {
-        "label": "PPN",
-        "value": "Rp. 0"
-      },
-      {
         "label": "PBJT-TL",
-        "value": "Rp. 1.396"
-      },
-      {
-        "label": "ANGSURAN",
-        "value": "Rp. 0"
-      },
-      {
-        "label": "RP STROOM/TOKEN",
-        "value": "Rp. 104"
+        "value": "Rp. 4.546"
       },
       {
         "label": "JML KWH",
-        "value": "11"
+        "value": "33,7"
       },
       {
         "label": "STROOM / TOKEN",
-        "value": "0064 4062 7633 9131 8907"
+        "value": "3526 6146 9400 9662 0537"
       },
       {
         "label": "ADMIN",
-        "value": "Rp. 800"
-      },
-      {
-        "label": "TOTAL BYR",
         "value": "Rp. 1.800"
       }
     ],
-    "sn": "0064-4062-7633-9131-8907/XXXX/R2/3500/11KWH",
+    "sn": "3526-6146-9400-9662-0537/XXXXX/R2/3500/33,7KWH"
     "message": "SUKSES",
     "trans_date": "2026-10-28T18:35:00.00+07:00",
     "saldo": 3900
   }
-}</pre></code>
+}</code></pre>
+        </div>
+
+        <div class="response-panel" id="payment-plnpasca-panel" role="tabpanel" aria-labelledby="payment-plnpasca-tab" hidden>
+        <p>Contoh:</p>
+        <pre><code class="key-value-example"><span class="code-blue">method</span> = 'POST'
+<span class="code-blue">path</span> = 'payment'
+<span class="code-blue">partner_id</span> = 'PARTNER1'
+<span class="code-blue">reff_id</span> = '1234279'
+<span class="code-blue">product</span> = 'PLNPASCA'
+<span class="code-blue">customer_id</span> = '123456700000'
+<span class="code-blue">total</span> = 38227
+<span class="code-blue">inq_biller_reff</span> = '575810945'
+<span class="code-blue">url_callback</span> = 'https://example.com'
+<span class="code-blue">timestamp</span> = 1795693110</code></pre>
+
+        <p>payloadSign:</p>
+        <pre><code>payloadSign = PARTNER11234279PLNPASCA12345670000038227575810945</code></pre>
+
+        <p>canonicalRequest:</p>
+        <pre><code class="language-">canonicalRequest = POST:payment:PARTNER11234279PLNPASCA12345670000038227575810945:1795693110</code></pre>
+
+        <p>signature:</p>
+        <pre><code class="language-">signature = HmacSha256(canonicalRequest, secret)</code></pre>
+
+        <p>Contoh Request:</p>
+
+        <div class="response-tabs" role="tablist" aria-label="Contoh request Payment PLN PASCABAYAR">
+          <button class="response-tab active" id="payment-plnpasca-without-callback-tab" type="button" role="tab" aria-selected="true" aria-controls="payment-plnpasca-without-callback-panel">Tanpa Callback</button>
+          <button class="response-tab" id="payment-plnpasca-with-callback-tab" type="button" role="tab" aria-selected="false" aria-controls="payment-plnpasca-with-callback-panel" tabindex="-1">Dengan Callback</button>
+        </div>
+
+        <div class="response-panel" id="payment-plnpasca-without-callback-panel" role="tabpanel" aria-labelledby="payment-plnpasca-without-callback-tab">
+        <pre><code class="curl-example"><span class="code-blue">curl</span> -X POST <span class="code-blue">"https://haobusiness.id/partner/dev/payment"</span> \
+  -H <span class="code-blue">"Content-Type: application/json"</span> \
+  -H <span class="code-blue">"signature: YOUR_GENERATED_SIGNATURE"</span> \
+  -H <span class="code-blue">"timestamp: 1795693110"</span> \
+  -d <span class="code-blue">'{
+    "reff_id":"1234279",
+    "product":"PLNPASCA",
+    "customer_id":"123456700000",
+    "total":38227,
+    "inq_biller_reff":"575810945"
+  }'</span></code></pre>
+        </div>
+
+        <div class="response-panel" id="payment-plnpasca-with-callback-panel" role="tabpanel" aria-labelledby="payment-plnpasca-with-callback-tab" hidden>
+        <pre><code class="curl-example"><span class="code-blue">curl</span> -X POST <span class="code-blue">"https://haobusiness.id/partner/dev/payment"</span> \
+  -H <span class="code-blue">"Content-Type: application/json"</span> \
+  -H <span class="code-blue">"signature: YOUR_GENERATED_SIGNATURE"</span> \
+  -H <span class="code-blue">"timestamp: 1795693110"</span> \
+  -d <span class="code-blue">'{
+    "reff_id":"1234279",
+    "product":"PLNPASCA",
+    "customer_id":"123456700000",
+    "total":38227,
+    "inq_biller_reff":"575810945",
+    "url_callback":"https://example.com"
+  }'</span></code></pre>
+        </div>
+
+        <h4>Response</h4>
+        <p>Contoh Response:</p>
+        <pre><code class="language-json">{
+  "respCode": "00",
+  "respMessage": "SUKSES",
+  "timestamp": "2026-11-26T18:38:30.90+07:00",
+  "data": {
+    "req_date": "2026-11-26T18:38:30.00+07:00",
+    "reff_id": "1234279",
+    "product": "PLNPASCA",
+    "customer_id": "123456700000",
+    "inq_biller_reff": "575810945",
+    "biller_reff": "585810962",
+    "amount": 41839,
+    "admin": 2500,
+    "jml": 1,
+    "total": 45839,
+    "price": 44.639,
+    "details": [
+      {
+        "label": "ID PELANGGAN",
+        "value": "123456700000"
+      },
+      {
+        "label": "NAMA PELANGGAN",
+        "value": "Mk@!#)9'$%^&amp;"
+      },
+      {
+        "label": "TARIF / DAYA",
+        "value": "R1/450 VA"
+      },
+      {
+        "label": "PERIODE",
+        "value": "NOV17"
+      },
+      {
+        "label": "JUMLAH TAGIHAN",
+        "value": "1"
+      },
+      {
+        "label": "TAGIHAN BELUM LUNAS",
+        "value": "0"
+      },
+      {
+        "label": "STAND METER",
+        "value": "00457900 - 00467900"
+      },
+      {
+        "label": "TAGIHAN",
+        "value": "Rp. 41.839"
+      },
+      {
+        "label": "DENDA",
+        "value": "Rp. 3.000"
+      },
+      {
+        "label": "BIAYA ADMIN",
+        "value": "Rp. 2.500"
+      },
+      {
+        "label": "TOTAL BAYAR",
+        "value": "Rp. 45.839"
+      }
+    ],
+    "sn": "-",
+    "message": "SUKSES",
+    "trans_date": "",
+    "saldo": 0
+  }
+}</code></pre>
+        </div>
 
         <h3>GET - Balance</h3>
         <h4>Endpoint Path</h4>
@@ -1908,7 +2143,8 @@ function CreateHMAC(canonicalRequest, secret) {
 
         <div class="response-tabs" role="tablist" aria-label="Contoh response Check Status">
           <button class="response-tab active" id="checkstatus-topup-tab" type="button" role="tab" aria-selected="true" aria-controls="checkstatus-topup-panel" data-response-tab="checkstatus-topup-panel">Topup</button>
-          <button class="response-tab" id="checkstatus-payment-tab" type="button" role="tab" aria-selected="false" aria-controls="checkstatus-payment-panel" data-response-tab="checkstatus-payment-panel" tabindex="-1">Payment</button>
+          <button class="response-tab" id="checkstatus-payment-plntoken-tab" type="button" role="tab" aria-selected="false" aria-controls="checkstatus-payment-plntoken-panel" data-response-tab="checkstatus-payment-plntoken-panel" tabindex="-1">Payment (PLN TOKEN)</button>
+          <button class="response-tab" id="checkstatus-payment-plnpasca-tab" type="button" role="tab" aria-selected="false" aria-controls="checkstatus-payment-plnpasca-panel" data-response-tab="checkstatus-payment-plnpasca-panel" tabindex="-1">Payment (PLN PASCABAYAR)</button>
         </div>
 
         <div class="response-panel" id="checkstatus-topup-panel" role="tabpanel" aria-labelledby="checkstatus-topup-tab">
@@ -1951,7 +2187,7 @@ function CreateHMAC(canonicalRequest, secret) {
 }</pre></code>
         </div>
 
-        <div class="response-panel" id="checkstatus-payment-panel" role="tabpanel" aria-labelledby="checkstatus-payment-tab" hidden>
+        <div class="response-panel" id="checkstatus-payment-plntoken-panel" role="tabpanel" aria-labelledby="checkstatus-payment-plntoken-tab" hidden>
         <p>Contoh:</p>
         <pre><code class="key-value-example"><span class="code-blue">method</span> = 'GET'
 <span class="code-blue">path</span> = 'checkstatus'
@@ -1980,72 +2216,150 @@ function CreateHMAC(canonicalRequest, secret) {
     "reff_id": "1232213",
     "product": "PLNTOKEN",
     "customer_id": "32157252722",
+    "inq_biller_reff": "565810933",
     "biller_reff": "565810979",
-    "amount": 1000,
-    "total": 1800,
-    "price": 1800,
+    "amount": 20000,
+    "admin": 1800,
+    "jml": 1,
+    "total": 21800,
+    "price": 21800,
     "details": [
       {
         "label": "NO METER",
         "value": "32157252722"
       },
       {
-        "label": "CUSTOMER ID",
-        "value": "120120657183"
+        "label": "ID PELANGGAN",
+        "value": "172600446000"
       },
       {
         "label": "NAMA",
-        "value": "XXXX"
+        "value": "XXXXX"
       },
       {
         "label": "TARIF/DAYA",
-        "value": "R2/3500VA"
+        "value": "R2/3500 VA"
       },
       {
         "label": "RP BAYAR",
-        "value": "Rp. 1000"
+        "value": "Rp. 20.000"
       },
       {
         "label": "METERAI",
         "value": "Rp. 0"
       },
       {
-        "label": "PPN",
-        "value": "Rp. 0"
-      },
-      {
         "label": "PBJT-TL",
-        "value": "Rp. 1.396"
-      },
-      {
-        "label": "ANGSURAN",
-        "value": "Rp. 0"
-      },
-      {
-        "label": "RP STROOM/TOKEN",
-        "value": "Rp. 104"
+        "value": "Rp. 4.546"
       },
       {
         "label": "JML KWH",
-        "value": "11"
+        "value": "33,7"
       },
       {
         "label": "STROOM / TOKEN",
-        "value": "0064 4062 7633 9131 8907"
+        "value": "3526 6146 9400 9662 0537"
       },
       {
         "label": "ADMIN",
-        "value": "Rp. 800"
-      },
-      {
-        "label": "TOTAL BYR",
         "value": "Rp. 1.800"
       }
     ],
-    "sn": "0064-4062-7633-9131-8907/XXXX/R2/3500/11KWH",
+    "sn": "3526-6146-9400-9662-0537/XXXXX/R2/3500/33,7KWH"
     "message": "SUKSES",
     "trans_date": "2026-10-28T18:35:00.00+07:00",
     "saldo": 3900
+  }
+}</pre></code>
+
+        </div>
+
+        <div class="response-panel" id="checkstatus-payment-plnpasca-panel" role="tabpanel" aria-labelledby="checkstatus-payment-plnpasca-tab" hidden>
+        <p>Contoh:</p>
+        <pre><code class="key-value-example"><span class="code-blue">method</span> = 'GET'
+<span class="code-blue">path</span> = 'checkstatus'
+<span class="code-blue">partner_id</span> = 'PARTNER1'
+<span class="code-blue">reff_id</span> = '1234279'
+<span class="code-blue">timestamp</span> = 1795693110</code></pre>
+        <p>payloadSign:</p>
+        <pre><code>payloadSign = PARTNER11234279</code></pre>
+        <p>canonicalRequest:</p>
+        <pre><code class="language-">canonicalRequest = GET:checkstatus:PARTNER11234279:1795693110</code></pre>
+        <p>signature:</p>
+        <pre><code class="language-">signature = HmacSha256(canonicalRequest, secret)</code></pre>
+        <p>Contoh Request:</p>
+        <pre><code class="curl-example"><span class="code-blue">curl</span> -X GET <span class="code-blue">"https://haobusiness.id/partner/dev/checkstatus?reff_id=1234279"</span> \
+  -H <span class="code-blue">"Content-Type: application/json"</span> \
+  -H <span class="code-blue">"signature: YOUR_GENERATED_SIGNATURE"</span> \
+  -H <span class="code-blue">"timestamp: 1795693110"</span></code></pre>
+        <h4>Response</h4>
+        <p>Contoh Response:</p>
+        <pre><code class="language-json">{
+  "respCode": "00",
+  "respMessage": "SUKSES",
+  "timestamp": "2026-11-26T18:38:30.90+07:00",
+  "data": {
+    "req_date": "2026-11-26T18:38:30.00+07:00",
+    "reff_id": "1234279",
+    "product": "PLNPASCA",
+    "customer_id": "123456700000",
+    "inq_biller_reff": "575810945",
+    "biller_reff": "38Th06112907127",
+    "amount": 41839,
+    "admin": 2500,
+    "jml": 1,
+    "total": 45839,
+    "price": 44.639,
+    "details": [
+      {
+        "label": "ID PELANGGAN",
+        "value": "123456700000"
+      },
+      {
+        "label": "NAMA PELANGGAN",
+        "value": "XXXX"
+      },
+      {
+        "label": "TARIF / DAYA",
+        "value": "R1/450 VA"
+      },
+      {
+        "label": "PERIODE",
+        "value": "NOV17"
+      },
+      {
+        "label": "JUMLAH TAGIHAN",
+        "value": "1"
+      },
+      {
+        "label": "TAGIHAN BELUM LUNAS",
+        "value": "0"
+      },
+      {
+        "label": "STAND METER",
+        "value": "00457900 - 00467900"
+      },
+      {
+        "label": "TAGIHAN",
+        "value": "Rp. 41.839"
+      },
+      {
+        "label": "DENDA",
+        "value": "Rp. 3.000"
+      },
+      {
+        "label": "BIAYA ADMIN",
+        "value": "Rp. 2.500"
+      },
+      {
+        "label": "TOTAL BAYAR",
+        "value": "Rp. 45.839"
+      }
+    ],
+    "sn": "-",
+    "message": "SUKSES",
+    "trans_date": "",
+    "saldo": 0
   }
 }</pre></code>
 
@@ -2219,7 +2533,7 @@ function CreateHMAC(canonicalRequest, secret) {
   </div>
 
   <footer class="site-footer">
-    <img class="img-footer" src="./public/images/deltav1logo.png" alt="Logo Delta">
+    <img class="img-footer" src="/partner/docs/images/deltav1logo.png" alt="Logo Delta">
     <p> Copyright &copy; 2026 PT. DELTA</p>
   </footer>
 
